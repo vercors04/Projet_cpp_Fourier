@@ -16,7 +16,7 @@ double Complexe::norm() const {
   return sqrt(pow(re,2)+pow(im,2));
 }
 
-Complexe Complexe::conjuge() const {
+Complexe Complexe::conjugate() const {
   return Complexe(re, -im);
 }
 

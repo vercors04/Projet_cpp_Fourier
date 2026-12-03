@@ -13,8 +13,8 @@ class Complexe {
     ~Complexe();
 
     // fonctions
-    double real ()const {return re}
-    double imag ()const {return im}
+    double real ()const {return re;}
+    double imag ()const {return im;}
 
     double norm() const;
     Complexe conjugate() const;
