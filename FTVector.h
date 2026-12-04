@@ -10,6 +10,10 @@ class FTVector : public std::vector<Complexe> {
     public :
         FTVector(int N=0);
         FTVector DFT()const;
+        FTVector DFTinv()const;
+
+        FTVector FFT()const;
+        FTVector FFTinv()const;
 };
 
 
