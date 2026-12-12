@@ -1,9 +1,15 @@
 #include "FTVector.h"
 #include <cmath>
+#include <iostream>
+using namespace std;
+
 
 const double FTVector::PI = 4*atan(1);
 
 FTVector::FTVector(int N):vector(N){}
+
+
+// ---- DFT ----
 
 FTVector FTVector::DFT()const{
     int N = size();
@@ -19,7 +25,7 @@ FTVector FTVector::DFT()const{
 
 FTVector FTVector::DFTinv()const{
     int N = size();
-    double Ninv = 1/N;
+    double Ninv = 1.0/N;
     FTVector u(N);
     double piN2 = 2 * PI * Ninv; // * Ninv au lieu de /N car une multiplication est moins lourde
     for (int j = 0; j<N ; j++) {
@@ -31,8 +37,21 @@ FTVector FTVector::DFTinv()const{
     return u;
 }
 
+
+// ---- FFT ----
+
 FTVector FTVector::FFT()const{
     int N = size();
+
+    if (N <= 1) {
+        return *this;   //pour que la recursion s'arrete
+    } 
+
+    if (N % 2 != 0) {
+        // cerr<<"N doit etre une puissance de 2 pour la FFT, ici N = "<<N<<", on applique donc la DFT"<<endl; s'affiche en boucle a voir si on laisse
+        return DFT();
+    }
+
     double piM = PI*2/N;
     FTVector v_pair(N/2);    //vecteur intermediaire pour construire les composantes paires du vecteur U
     FTVector v_impair(N/2);  //vecteur intermediaire pour construire les composantes impaires du vecteur U
@@ -41,8 +60,8 @@ FTVector FTVector::FFT()const{
         v_impair[j]=expIm(-j*piM)*((*this)[j]-(*this)[N/2 + j]);
     }
 
-    v_pair=v_pair.DFT();
-    v_impair=v_impair.DFT();
+    v_pair=v_pair.FFT();
+    v_impair=v_impair.FFT();
 
     FTVector U(N);           //vecteur resultat
     for (int i = 0; i<N/2; i++){
@@ -52,3 +71,29 @@ FTVector FTVector::FFT()const{
 
     return U;
 }
+
+
+FTVector FTVector::FFTinv() const {
+    //on utilise la formule FFTinv(U) = conj( FFT( conj(U) ) ) / N
+    int N = size();
+    FTVector u(N);
+    for (int i = 0; i < N; i++)
+        u[i] = (*this)[i].conjugate();
+
+    u = u.FFT();
+
+    for (int i = 0; i < N; i++)
+        u[i] = u[i].conjugate() / N;
+    return u;
+}
+
+
+// ----fct utiles----
+
+void FTVector::affiche()const{
+    for (int i=0; i<size(); i++){
+        (*this)[i].affiche();
+    }
+    cout<<endl;
+}
+

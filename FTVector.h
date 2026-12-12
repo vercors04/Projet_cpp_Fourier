@@ -14,6 +14,8 @@ class FTVector : public std::vector<Complexe> {
 
         FTVector FFT()const;
         FTVector FFTinv()const;
+
+        void affiche()const;
 };
 
 
