@@ -9,6 +9,7 @@ class FTVector : public std::vector<Complexe> {
 
     public :
         FTVector(int N=0);
+
         FTVector DFT()const;
         FTVector DFTinv()const;
 
