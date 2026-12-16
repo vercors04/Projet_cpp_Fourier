@@ -6,6 +6,19 @@
 
 Polynome::Polynome(int N):FTVector(N){}
 
+Polynome::Polynome(const Polynome& P):Polynome(P.size()){
+    for (int i = 0; i<size(); i++){
+        (*this)[i]=P[i];
+    }
+}
+
+Polynome::Polynome(const FTVector& P):Polynome(P.size()){
+    for (int i = 0; i<size(); i++){
+        (*this)[i]=P[i];
+    }
+}
+
+
 Polynome Polynome::prodNaif(const Polynome& Q) const{
     int Rsize = (*this).size()+Q.size()+1;
     Polynome R(Rsize);
@@ -22,23 +35,23 @@ Polynome Polynome::prodNaif(const Polynome& Q) const{
 
 Polynome Polynome::operator*(const Polynome& Q) const{
     int Rsize = (*this).size()+Q.size()+1;
-
-    // TODO : Utiliser la méthode donnée dans l'article sur moodle.
-    // Je pense qu'on a besoin d'un constructeur par copie pour créer des 
-    // polynomes P2 et Q2 qui sont les versions de P et Q avec les 0 en plus 
-    // à la fin.
+    Polynome P2(*this);
+    Polynome Q2(Q);
+    P2.resize(Rsize,0);
+    Q2.resize(Rsize,0);
+    Polynome P3 = P2.FFT();
+    Polynome Q3 = Q2.FFT();
 
     Polynome R(Rsize);
+    for (int i =0;i<Rsize;i++){
+        R[i]=P3[i]*Q3[i];
+    }
+
+    R = R.FFTinv();
 
     return R;
 }
 
 Polynome prod2PolyFFT(const Polynome& P, const Polynome& Q){
-    int Rsize = P.size()+Q.size()+1;
-    
-    // TODO : Réutiliser la même méthode que operator*
-
-    Polynome R(Rsize);
-
-    return R;
+    return P*Q;
 }

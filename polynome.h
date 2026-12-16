@@ -7,9 +7,12 @@ class Polynome : public FTVector{
         
     public:
         Polynome(int N=0);
+        Polynome(const Polynome&);
+        Polynome(const FTVector&);
 
         Polynome prodNaif(const Polynome&) const;
         Polynome operator*(const Polynome&) const;
+        
 
 };
 

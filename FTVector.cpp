@@ -50,6 +50,7 @@ FTVector FTVector::FFT()const{
     } 
 
     if (N % 2 != 0) {
+        // TODO : faire le test de puissance de 2 avec les bits 
         // cerr<<"N doit etre une puissance de 2 pour la FFT, ici N = "<<N<<", on applique donc la DFT"<<endl; s'affiche en boucle a voir si on laisse
         return DFT();
     }
