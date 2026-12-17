@@ -85,8 +85,3 @@ bool Complexe::operator!=(const Complexe& A)const{
   return !(A.re==re && A.im==im);
 }
 
-//----fct externes----
-
-Complexe expIm(double im){
-  return Complexe (cos(im), sin(im));
-}

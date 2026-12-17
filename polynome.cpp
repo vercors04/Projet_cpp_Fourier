@@ -18,7 +18,6 @@ Polynome::Polynome(const FTVector& P):Polynome(P.size()){
     }
 }
 
-
 Polynome Polynome::prodNaif(const Polynome& Q) const{
     int Rsize = (*this).size()+Q.size()+1;
     Polynome R(Rsize);

@@ -90,6 +90,9 @@ FTVector FTVector::FFTinv() const {
     return u;
 }
 
+Complexe FTVector::expIm(double im) const{
+    return Complexe(cos(im), sin(im));
+}
 
 // ----fct utiles----
 

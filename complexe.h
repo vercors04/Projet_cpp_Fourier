@@ -34,6 +34,4 @@ class Complexe {
     bool operator!=(const Complexe&)const;
 };
 
-Complexe expIm(double); 
-
 #endif

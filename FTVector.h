@@ -7,6 +7,8 @@ class FTVector : public std::vector<Complexe> {
     private :
         static const double PI; 
         // TODO : fonction expIm en fonction membre privee
+        Complexe expIm(double) const;
+
     public :
         FTVector(int N=0);
 
