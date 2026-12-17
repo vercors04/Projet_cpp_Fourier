@@ -46,18 +46,17 @@ FTVector FTVector::FFT()const{
     int N = size();
 
     if (N <= 1) {
-        return *this;   //pour que la recursion s'arrete
-    } 
+        return *this;   // Pour que la recursion s'arrete
+    }
 
-    if (N % 2 != 0) {
-        // TODO : faire le test de puissance de 2 avec les bits 
+    if (N & (N-1)) { // Si N n'est pas une puissance de 2
         // cerr<<"N doit etre une puissance de 2 pour la FFT, ici N = "<<N<<", on applique donc la DFT"<<endl; s'affiche en boucle a voir si on laisse
         return DFT();
     }
 
     double piM = PI*2/N;
-    FTVector v_pair(N/2);    //vecteur intermediaire pour construire les composantes paires du vecteur U
-    FTVector v_impair(N/2);  //vecteur intermediaire pour construire les composantes impaires du vecteur U
+    FTVector v_pair(N/2);    // Vecteur intermediaire pour construire les composantes paires du vecteur U
+    FTVector v_impair(N/2);  // Vecteur intermediaire pour construire les composantes impaires du vecteur U
     for (int j = 0; j<N/2 ; j++){
         v_pair[j]=(*this)[j]+(*this)[N/2 + j];
         v_impair[j]=expIm(-j*piM)*((*this)[j]-(*this)[N/2 + j]);
@@ -66,7 +65,7 @@ FTVector FTVector::FFT()const{
     v_pair=v_pair.FFT();
     v_impair=v_impair.FFT();
 
-    FTVector U(N);           //vecteur resultat
+    FTVector U(N);           // Vecteur resultat
     for (int i = 0; i<N/2; i++){
         U[2*i]=v_pair[i];
         U[2*i + 1]=v_impair[i];
