@@ -13,7 +13,8 @@ Complexe::~Complexe() {}
 
 //----fonctions----
 double Complexe::norm() const {
-  return sqrt(pow(re,2)+pow(im,2));
+  //return sqrt(pow(re,2)+pow(im,2));
+  return hypot(re,im);
 }
 
 Complexe Complexe::conjugate() const {

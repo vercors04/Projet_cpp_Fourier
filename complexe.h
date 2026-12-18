@@ -8,7 +8,7 @@ class Complexe {
 
   public:
     // constructeurs / destructeur
-    Complexe(double r = 0, double i = 0);
+    explicit Complexe(double r = 0, double i = 0);
     Complexe(const Complexe&);
     ~Complexe();
 
