@@ -3,7 +3,6 @@
 #include <cmath>
 #include <exception>
 #include "../complexe.h"
-#include "../FTVector.h"
 
 using std::cout;
 using std::endl;

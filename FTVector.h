@@ -5,20 +5,20 @@
 
 class FTVector : public std::vector<Complexe> {
     private :
-        static const double PI; 
-        // TODO : fonction expIm en fonction membre privee
+        static const double PI;
+        static int check_size(int);
         Complexe expIm(double) const;
 
     public :
         FTVector(int N=0);
 
-        FTVector DFT()const;
-        FTVector DFTinv()const;
+        FTVector DFT() const;
+        FTVector DFTinv() const;
 
-        FTVector FFT()const;
-        FTVector FFTinv()const;
+        FTVector FFT() const;
+        FTVector FFTinv() const;
 
-        void affiche()const;
+        void affiche() const;
 };
 
 
