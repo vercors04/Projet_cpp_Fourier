@@ -105,7 +105,7 @@ Complexe FTVector::expIm(double im) const{
 // ----fct utiles----
 
 void FTVector::affiche()const{
-    for (int i=0; i<size(); i++){
+    for (size_t i=0; i<size(); i++){
         (*this)[i].affiche();
     }
     cout<<endl;
