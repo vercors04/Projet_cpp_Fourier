@@ -1,6 +1,7 @@
 #include "polynome.h"
 #include "FTVector.h"
 
+
 // TODO : Penser à faire la documentation de toutes les fonctions 
 // (Dans le .cpp ou le .h ?)
 
@@ -19,13 +20,17 @@ Polynome::Polynome(const FTVector& P):Polynome(P.size()){
 }
 
 Polynome Polynome::prodNaif(const Polynome& Q) const{
-    int Rsize = (*this).size()+Q.size()+1;
+    int Rsize = size()+Q.size()+1;
     Polynome R(Rsize);
+    Polynome P2(*this);
+    Polynome Q2(Q);
+    P2.resize(Rsize,Complexe(0));
+    Q2.resize(Rsize,Complexe(0));
 
     for (int k = 0; k < Rsize; k++) {
-        R[k] = 0;
+        R[k] = Complexe(0);
         for (int n = 0; n < k+1; n++) {
-            R[k] += (*this)[n] * Q[k-n];
+            R[k] += P2[n] * Q2[k-n];
         }
     }
 
@@ -33,11 +38,15 @@ Polynome Polynome::prodNaif(const Polynome& Q) const{
 }
 
 Polynome Polynome::operator*(const Polynome& Q) const{
-    int Rsize = (*this).size()+Q.size()+1;
+
+    // TODO : reformuler de maniere a obtenir Rsize puissance de 2 le plus petit
+    // possible plus grand que p+q+1
+    
+    int Rsize = size()+Q.size()+1;
     Polynome P2(*this);
     Polynome Q2(Q);
-    P2.resize(Rsize,0);
-    Q2.resize(Rsize,0);
+    P2.resize(Rsize,Complexe(0));
+    Q2.resize(Rsize,Complexe(0));
     Polynome P3 = P2.FFT();
     Polynome Q3 = Q2.FFT();
 
