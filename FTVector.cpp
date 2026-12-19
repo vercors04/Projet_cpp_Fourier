@@ -6,6 +6,7 @@ using namespace std;
 
 // TODO : Penser à faire la documentation de toutes les fonctions 
 // (Dans le .cpp ou le .h ?)
+
 const double FTVector::PI = 4*atan(1);
 
 int FTVector::check_size(int n){
