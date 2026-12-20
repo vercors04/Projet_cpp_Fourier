@@ -84,11 +84,11 @@ FTVector FTVector::FFT()const{
 On s'intéresse seulement au cas N puissance de 2.
 On note `n=size()`.
 
-- `int N = size();` -> 1
+- `int N = size();` -> $O(1)$
 - On ignore : `if (N <= 1) return *this;` et `if (N & (N-1)) return DFT();`
 - `double piM = PI*2/N;` -> $O(1)$
-- `FTVector v_pair(N/2);` -> 1/2 * n
-- `FTVector v_impair(N/2);` -> 1/2 * n
+- `FTVector v_pair(N/2);` -> $O(n/2)=O(n)$
+- `FTVector v_impair(N/2);` -> $O(n/2)=O(n)$
 
 ```C++
    for (int j = 0; j<N/2 ; j++){
@@ -97,10 +97,8 @@ On note `n=size()`.
     }
 ```
 
--> 1 + (n/2 + 1) + n/2 + n/2 + n/2 = O(n)
+-> $n/2$ itérations d'un nombre constant d'opérations on a donc $O(n/2)=O(n)$
 
-- `v_pair=v_pair.FFT();` -> O(n log n)
-- `v_impair=v_impair.FFT();` -> O(n log n)
 - `FTVector U(N);` -> O(n)
 
 ```C++
@@ -110,10 +108,28 @@ On note `n=size()`.
     }
 ```
 
--> 1 + (n/2 + 1) + n/2 + n/2 + n/2 = O(n)
+-> $n/2$ itérations d'un nombre constant d'opérations on a donc $O(n/2)=O(n)$
 
-- `return u` -> 1
+- `return u` -> $O(1)$
 
-$$T(n)=O(n log n)$$
+**Appels récurcifs :**
 
-**J'essaye de terminer demain**
+- `v_pair=v_pair.FFT();` -> O(n log n)
+- `v_impair=v_impair.FFT();` -> O(n log n)
+
+On note $T(n)$ le coût de la FFT pour un vecteur de taille $n$.
+
+On a $T(n)=X(n)+Y(n)$. Où :
+
+- $X(n)=2*T(n/2)$ qui correspond au coût de la partie récurcive de la fonction.
+- $Y(n)=O(n)$ qui correspond au coût du reste de la fonction.
+
+En développant 3 fois cette relation, on obtient successivement :
+$$T(n)=2T\left(\frac{n}{2}\right)+cn = 4T\left(\frac{n}{4}\right)+2cn = 8T\left(\frac{n}{8}\right)+3cn$$
+
+En développant $k$ fois, on a :
+$$T(n)=2^{k}T\left(\frac{n}{2^{k}}\right)+kcn$$
+
+L'appel récursif s'arrête lorsque $\frac{n}{2^{k}}=1 \iff k=log_{2}(n)$.
+
+Ainsi : $$T(n)=nT(1)+cn\log_2(n) = O(nlog_{2}(n)) = O(nlog(n))$$
