@@ -29,29 +29,29 @@ void test_constructeurs(){
 
     // Par copie
     FTVector original(2);
-        original[0] = Complexe(1.0, 2.0);
-        original[1] = Complexe(-3.0, 4.0);
+    original[0] = Complexe(1.0, 2.0);
+    original[1] = Complexe(-3.0, 4.0);
 
-        // Construction par copie (generee par le compilateur)
-        FTVector copie(original);
-        assert(copie.size() == 2);
-        assert(copie[0] == original[0] && copie[1] == original[1]);
+    // Construction par copie
+    FTVector copie(original);
+    assert(copie.size() == 2);
+    assert(copie[0] == original[0] && copie[1] == original[1]);
 
-        // Modification de la copie
-        copie[0] = Complexe(9.0, 9.0);
-        copie.push_back(Complexe(5.0, -5.0));
+    // Modification de la copie
+    copie[0] = Complexe(9.0, 9.0);
+    copie.push_back(Complexe(5.0, -5.0));
 
-        // La copie a change, l'original non
-        assert(copie.size() == 3 && copie[0] == Complexe(9.0, 9.0));
-        assert(original.size() == 2);
-        assert(original[0] == Complexe(1.0, 2.0) && original[1] == Complexe(-3.0, 4.0));
+    // La copie a change, l'original non
+    assert(copie.size() == 3 && copie[0] == Complexe(9.0, 9.0));
+    assert(original.size() == 2);
+    assert(original[0] == Complexe(1.0, 2.0) && original[1] == Complexe(-3.0, 4.0));
 
-        // Affectation par copie
-        FTVector affect;
-        affect = original;
-        affect[1] = Complexe(0.0, 0.0);
-        affect.push_back(Complexe(7.0, 0.0));
-        assert(original.size() == 2 && original[1] == Complexe(-3.0, 4.0));
+    // Affectation par copie
+    FTVector affect;
+    affect = original;
+    affect[1] = Complexe(0.0, 0.0);
+    affect.push_back(Complexe(7.0, 0.0));
+    assert(original.size() == 2 && original[1] == Complexe(-3.0, 4.0));
 
     cout << "Tests constructeurs FTVector : OK" << endl;
 }

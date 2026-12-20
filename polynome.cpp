@@ -20,7 +20,11 @@ Polynome::Polynome(const FTVector& P):Polynome(P.size()){
 }
 
 Polynome Polynome::prodNaif(const Polynome& Q) const{
-    int Rsize = size()+Q.size()+1;
+    int Psize=size(), Qsize=Q.size();
+    if (Psize==0 || Qsize==0) {
+        return Polynome(0);
+    }
+    int Rsize = Psize + Qsize + 1;
     Polynome R(Rsize);
     Polynome P2(*this);
     Polynome Q2(Q);
@@ -40,7 +44,7 @@ Polynome Polynome::prodNaif(const Polynome& Q) const{
 Polynome Polynome::operator*(const Polynome& Q) const{
 
     // TODO : reformuler de maniere a obtenir Rsize puissance de 2 le plus petit
-    // possible plus grand que p+q+1
+    // possible et plus grand que p+q+1
     
     int Rsize = size()+Q.size()+1;
     Polynome P2(*this);
