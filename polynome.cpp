@@ -24,7 +24,7 @@ Polynome Polynome::prodNaif(const Polynome& Q) const{
     if (Psize==0 || Qsize==0) {
         return Polynome(0);
     }
-    int Rsize = Psize + Qsize + 1;
+    int Rsize = Psize + Qsize - 1;
     Polynome R(Rsize);
     Polynome P2(*this);
     Polynome Q2(Q);
@@ -42,25 +42,28 @@ Polynome Polynome::prodNaif(const Polynome& Q) const{
 }
 
 Polynome Polynome::operator*(const Polynome& Q) const{
-
-    // TODO : reformuler de maniere a obtenir Rsize puissance de 2 le plus petit
-    // possible et plus grand que p+q+1
     
-    int Rsize = size()+Q.size()+1;
+    int Rsize = size()+Q.size()-1; //nombre de coeficients du produit
+
+    int n = 1;
+    while (n<Rsize){
+        n*=2;
+    }//plus petite puissance de 2 superieure ou égale a Rsize pour pouvoir appliquer la FFT
+
     Polynome P2(*this);
     Polynome Q2(Q);
-    P2.resize(Rsize,Complexe(0));
-    Q2.resize(Rsize,Complexe(0));
+    P2.resize(n,Complexe(0));
+    Q2.resize(n,Complexe(0));
     Polynome P3 = P2.FFT();
     Polynome Q3 = Q2.FFT();
 
-    Polynome R(Rsize);
-    for (int i =0;i<Rsize;i++){
+    Polynome R(n);      
+    for (int i =0;i<n;i++){
         R[i]=P3[i]*Q3[i];
     }
 
     R = R.FFTinv();
-
+    R.resize(Rsize);
     return R;
 }
 

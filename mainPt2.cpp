@@ -6,14 +6,16 @@ using namespace std;
 
 int main() {
     // ==== test polynomes ===
-    Polynome P(4);
-    Polynome Q(4);
-    for (int i = 0; i < P.size(); i++) {
-        P[i] = Complexe(i+1);
-        Q[i] = Complexe(i+1);
-    }
-    Polynome R = P.prodNaif(Q);
-    R.affiche();
+
+    cout<<"(1 + 2x)(3 + x) = 3 + 7x + 2x^2"<<endl;
+    Polynome P(2), Q(2);
+    P[0] = Complexe(1); P[1] = Complexe(2);
+    Q[0] = Complexe(3); Q[1] = Complexe(1);
+
+    cout << "Produit naif :" << endl;
+    P.prodNaif(Q).affiche();
+    cout << "Produit FFT :" << endl;
+    (P*Q).affiche();
 
 
 
