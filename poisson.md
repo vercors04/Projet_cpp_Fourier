@@ -28,5 +28,27 @@ Il faudra gérer le cas k=0.
 
 ## Version discrète
 
-On aurait $f$ aux points $x_j = j/N$, $j = 0, \dots, N-1$,
+On aurait $f$ aux points $x_j = j/N$, $j = 0, \dots, N-1$, avec $h = 1/N$.
+On note $f_j = f(x_j)$ et on cherche $u_j \approx u(x_j)$.
+
+
+### Indices et fréquences
+
+On calcule $F$, indicé de $0$ à $N-1$.
+Les fréquences vont de $-N/2$ à $N/2-1$, donc la seconde moitié du tableau correspond aux
+fréquences négatives. On pose
+$$\tilde k = \begin{cases} k & \text{si } k < N/2 \\ k - N & \text{si } k \geq N/2 \end{cases}$$
+donc 
+$$U_k = \frac{F_k}{4\pi^2 \tilde k^2}, \quad k \neq 0$$
+
+
+### Algorithme
+
+
+
+## Comparaison avec les différences finies
+
+
+
+## Validation
 
