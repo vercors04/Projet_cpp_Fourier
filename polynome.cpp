@@ -7,15 +7,9 @@
 
 Polynome::Polynome(int N):FTVector(N){}
 
-Polynome::Polynome(const Polynome& P):Polynome(P.size()){
-    for (int i = 0; i<size(); i++){
-        (*this)[i]=P[i];
-    }
-}
-
 Polynome::Polynome(const FTVector& P):Polynome(P.size()){
-    for (int i = 0; i<size(); i++){
-        (*this)[i]=P[i];
+    for (std::size_t i = 0; i<size(); i++){ // size() renvoie un size_t donc il faut que i le soit
+        (*this)[i]=P[i];                    // aussi pour eviter un warning
     }
 }
 
@@ -42,7 +36,11 @@ Polynome Polynome::prodNaif(const Polynome& Q) const{
 }
 
 Polynome Polynome::operator*(const Polynome& Q) const{
-    
+
+    if (size()==0 || Q.size()==0) {
+        return Polynome(0);
+    }
+
     int Rsize = size()+Q.size()-1; //nombre de coeficients du produit
 
     int n = 1;
@@ -69,4 +67,12 @@ Polynome Polynome::operator*(const Polynome& Q) const{
 
 Polynome prod2PolyFFT(const Polynome& P, const Polynome& Q){
     return P*Q;
+}
+
+
+bool egal(const Polynome& P, const Polynome& Q, double eps){
+    if (P.size() != Q.size()) return false;
+    for (std::size_t i = 0; i < P.size(); i++)
+        if ((P[i] - Q[i]).norm() >= eps) return false;
+    return true;
 }

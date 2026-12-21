@@ -100,7 +100,7 @@ int main () {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;
     }
-    for (int i = 0; i < errorL2_f1.size(); i++) {
+    for (std::size_t i = 0; i < errorL2_f1.size(); i++) {
         fichier1 << i + 4 << " " << errorL2_f1[i] << "\n";
     }
     fichier1.close();
@@ -127,7 +127,7 @@ int main () {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;
     }
-    for (int i = 0; i < errorL2_f2.size(); i++) {
+    for (std::size_t i = 0; i < errorL2_f2.size(); i++) {
         fichier2 << i + 4 << " " << errorL2_f2[i] << "\n";
     }
     fichier2.close();
@@ -154,7 +154,7 @@ int main () {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;
     }
-    for (int i = 0; i < errorL2_f3.size(); i++) {
+    for (std::size_t i = 0; i < errorL2_f3.size(); i++) {
         fichier3 << i + 4 << " " << errorL2_f3[i] << "\n";
     }
     fichier3.close();

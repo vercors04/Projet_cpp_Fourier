@@ -7,7 +7,6 @@ class Polynome : public FTVector{
         
     public:
         Polynome(int N=0);
-        Polynome(const Polynome&);
         Polynome(const FTVector&);
 
         Polynome prodNaif(const Polynome&) const;
@@ -17,5 +16,6 @@ class Polynome : public FTVector{
 };
 
 Polynome prod2PolyFFT(const Polynome&, const Polynome&);
+bool egal(const Polynome&, const Polynome&, double eps = 1e-10);
 
 #endif // !POLYNOME_H

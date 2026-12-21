@@ -20,12 +20,22 @@ void test_constructeurs(){
     // Taille negative
     bool exception_levee = false;
     try {
-        const Polynome err(-5);
+        Polynome(-5);
+    } catch (const exception&) {
+        exception_levee = true;
+    }
+    assert(exception_levee);
+
+    /*
+    bool exception_levee = false;
+    try {
+        const Polynome(-5);
         (void)err; // Supprimer le warning du compilateur
     } catch (const exception&) {
         exception_levee = true;
     }
     assert(exception_levee);
+    */
 
     // Par copie
     Polynome original(2);
@@ -70,16 +80,77 @@ void test_prodNaif_simple(){
     const Polynome p1, p2;
     const Polynome p3 = p1.prodNaif(p2);
     assert(p3.size() == 0);
+
     // Mult par polynome vide
     const Polynome nul(5);
     Polynome p4(5);
     p4[0]=Complexe(1); p4[1]=Complexe(2,1); p4[2]=Complexe(3,5); p4[3]=Complexe(4,8); p4[4]=Complexe(0,5);
     Polynome p5 = nul.prodNaif(p4);
-    assert((p5[0]-nul[0]).norm() < 1e-12 && (p5[1]-nul[1]).norm() < 1e-12 && (p5[2]-nul[2]).norm() < 1e-12);
-    assert((p5[3]-nul[3]).norm() < 1e-12 && (p5[4]-nul[4]).norm() < 1e-12);
+    assert(p5.size() == 9);
+    for (size_t i = 0; i < p5.size(); i++) assert(p5[i] == Complexe(0));
+
+    // Test sur cas connus
+    // (1 + 2x)(3 + x) = 3 + 7x + 2x^2  
+    Polynome A(2), B(2);
+    A[0]=Complexe(1); A[1]=Complexe(2);
+    B[0]=Complexe(3); B[1]=Complexe(1);
+    Polynome AB = A.prodNaif(B);
+    assert(AB.size() == 3);
+    assert(AB[0]==Complexe(3) && AB[1]==Complexe(7) && AB[2]==Complexe(2));
 
 
-    cout << "Tests simples sur prodNaif() de Polynome : OK" << endl;
+    // Coefficients complexes : (1 + ix)(1 - ix) = 1 + x^2
+    Polynome C(2), D(2);
+    C[0]=Complexe(1); C[1]=Complexe(0,1);
+    D[0]=Complexe(1); D[1]=Complexe(0,-1);
+    Polynome CD = C.prodNaif(D);
+    assert(CD.size()==3 && CD[0]==Complexe(1) && CD[1]==Complexe(0) && CD[2]==Complexe(1));
+
+    // Tailles differentes : (1 + x + x^2) * (2) = 2 + 2x + 2x^2
+    Polynome E(3), F(1);
+    E[0]=E[1]=E[2]=Complexe(1); F[0]=Complexe(2);
+    Polynome EF = E.prodNaif(F);
+    assert(EF.size()==3 && EF[0]==Complexe(2) && EF[1]==Complexe(2) && EF[2]==Complexe(2));
+
+    cout << "Tests prodNaif() : OK" << endl;
+}
+
+void test_prodFFT_simple(){
+    // (1 + 2x)(3 + x) = 3 + 7x + 2x^2
+    Polynome A(2), B(2);
+    A[0]=Complexe(1); A[1]=Complexe(2);
+    B[0]=Complexe(3); B[1]=Complexe(1);
+    Polynome AB(3);
+    AB[0]=Complexe(3); AB[1]=Complexe(7); AB[2]=Complexe(2);
+    assert(egal(A*B, AB));
+    assert(egal(prod2PolyFFT(A,B), AB));
+
+    // Coefficients complexes : (1 + ix)(1 - ix) = 1 + x^2
+    Polynome C(2), D(2);
+    C[0]=Complexe(1); C[1]=Complexe(0,1);
+    D[0]=Complexe(1); D[1]=Complexe(0,-1);
+    Polynome CD(3);
+    CD[0]=Complexe(1); CD[1]=Complexe(0); CD[2]=Complexe(1);
+    assert(egal(C*D, CD));
+
+    // Tailles differentes : (1 + x + x^2) * (2) = 2 + 2x + 2x^2
+    Polynome E(3), F(1);
+    E[0]=E[1]=E[2]=Complexe(1); F[0]=Complexe(2);
+    Polynome EF(3);
+    EF[0]=EF[1]=EF[2]=Complexe(2);
+    assert(egal(E*F, EF));
+
+    // Taille 1 x 1 : (2+i)(3-i) = 7+i
+    Polynome s(1), t(1);
+    s[0]=Complexe(2,1); t[0]=Complexe(3,-1);
+    Polynome st(1); st[0]=Complexe(7,1);
+    assert(egal(s*t, st));
+
+    // Polynomes vides
+    const Polynome v1, v2;
+    assert((v1*v2).size() == 0);
+
+    cout << "Tests operator* et prod2PolyFFT : OK" << endl;
 }
 
 void testProdPol(FTVector V1, FTVector V2){
@@ -90,10 +161,16 @@ void testProdPol(FTVector V1, FTVector V2){
     Polynome P2P1(P2*P1);
     Polynome P1P2p(prod2PolyFFT(P1,P2));
     Polynome P2P1p(prod2PolyFFT(P2,P1));
-    //
-    // Ajouter des appels de fonctions permettant la validation du resultat,
-    // notamment des fonctions d'affichage des polynomes.
-    //
+    // Taille attendue
+    assert(P1P2n.size() == P1.size() + P2.size() - 1);
+    // Commutativite
+    assert(egal(P1P2n, P2P1n));
+    // Les trois methodes donnent le meme resultat
+    assert(egal(P1P2, P1P2n) && egal(P2P1, P2P1n));
+    assert(egal(P1P2p, P1P2n) && egal(P2P1p, P2P1n));
+
+    cout << "P1 * P2 (naif) :" << endl; P1P2n.affiche();
+    cout << "P1 * P2 (FFT)  :" << endl; P1P2.affiche();
 }
 
 
@@ -101,16 +178,20 @@ int main(){
    
     test_constructeurs();
     test_prodNaif_simple();
-    /*
-    //--> construire deux vecteurs V1 et V2 de longueur 16
-    //    selon vos outils de la classe FTVector.
-    FTVector V1(...), V2(...);
-    testProdPol(V1,V2);
-    //
-    //--> construire deux vecteurs V3 et V4 de longueur 11
-    //    selon vos outils de la classe FTVector.
-    FTVector V3(...), V4(...);
-    testProdPol(V3,V4);
-    //
-    */
+    test_prodFFT_simple();
+
+    // tests main moodle
+    FTVector V1(16), V2(16);
+    for (int i = 0; i < 16; i++){
+        V1[i] = Complexe(i % 5 - 2, 1);
+        V2[i] = Complexe(3 - i % 4, i % 3);
+    }
+    testProdPol(V1, V2);
+
+    FTVector V3(11), V4(11);
+    for (int i = 0; i < 11; i++){
+        V3[i] = Complexe(i - 5);
+        V4[i] = Complexe(1, i % 2);
+    }
+    testProdPol(V3, V4);
 }

@@ -45,9 +45,20 @@ Complexe Complexe::operator/(const Complexe& A) const {
   if (A.re == 0 && A.im == 0) {
     throw std::overflow_error("Denominateur = 0");
   }
-  double den = A.re * A.re + A.im * A.im;
-  return Complexe((re * A.re + im * A.im) / den,
-                  (im * A.re - re * A.im) / den);
+  // Probleme de stabilite numerique avec la formule de division classique 
+  // due a A.re^2 + A.im^2
+  // Algorithme de Smith : on divise par la plus grande composante de A
+  if (abs(A.re) >= abs(A.im)) {
+    double r = A.im / A.re;          
+    double den = A.re + A.im * r;
+    return Complexe((re + im * r) / den,
+                    (im - re * r) / den);
+  } else {
+    double r = A.re / A.im;       
+    double den = A.re * r + A.im;
+    return Complexe((re * r + im) / den,
+                    (im * r - re) / den);
+  }
 }
 
 Complexe& Complexe::operator=(const Complexe& A) {
