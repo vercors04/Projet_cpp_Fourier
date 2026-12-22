@@ -61,7 +61,41 @@ FTVector FTVector::FFT()const{
 
     if (N & (N-1)) { // Si N n'est pas une puissance de 2
         // cerr<<"N doit etre une puissance de 2 pour la FFT, ici N = "<<N<<", on applique donc la DFT"<<endl; s'affiche en boucle a voir si on laisse
-        return DFT();
+        // return DFT();
+
+        int m=1;
+        while(m<2*N-1){
+            m*=2;
+        }// plus petite puissance de 2 sup ou egale a 2N-1
+ 
+        double piN = PI/N;
+        FTVector b(N),b_star(N);
+        for (int k = 0; k < N; k++) {
+            b[k] = expIm(piN*k*k);
+            b_star[k] = b[k].conjugate();
+        }
+
+        FTVector a_tilde(m), b_tilde(m);
+        a_tilde[0] = (*this)[0]*b_star[0];
+        b_tilde[0] = Complexe(1.0);
+        for (int j = 1; j < N; j++) {
+            a_tilde[j] = (*this)[j]*b_star[j];
+            b_tilde[j] = b[j];
+            b_tilde[m-j] = b[j]; // b_tilde = 0 pour b_tilde[N] jusqu'a b_tilde[N-m]
+        }
+        a_tilde = a_tilde.FFT();
+        b_tilde = b_tilde.FFT();
+
+        FTVector U(N);
+        for (int j = 0; j < m; j++) {
+            a_tilde[j] = a_tilde[j]*b_tilde[j]; // a_tilde est ecrase et devient y
+        }
+        a_tilde = a_tilde.FFTinv();
+        for (int k = 0; k < N; k++) {
+            U[k] = b_star[k]*a_tilde[k];
+        }
+        return U;
+
     }
 
     double piM = PI*2/N;
