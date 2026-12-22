@@ -1,7 +1,7 @@
 set terminal pngcairo enhanced
 set output "time.png"
 
-set title "Comparaison des temps d'execution DFT et FFT"
+set title "Comparaison des temps d'execution DFT et FFT - N=2^k"
 set xlabel "N"
 set ylabel "Temps (s)"
 
