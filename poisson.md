@@ -95,12 +95,16 @@ $$S = \sum_{j=0}^{N-1} f_j,\qquad A = \sum_{j=0}^{N-1} \vert{}f_j\vert{}$$
 et on vérifie si :
 $\vert{}S\vert{} \leq \varepsilon \cdot A$, avec $\varepsilon = 10^{-10}$.
 
-3. On calcule $F$ avec la transformée de fourrier $F=\operatorname{FFT}(f)$ de $0$ à $N-1$.
+3. On calcule $F$ avec la transformée de fourrier $F=\operatorname{FFT}(f)$ de
+$0$ à $N-1$.
 4. Calculer $U_k = \dfrac{F_k}{4\pi^2 \tilde{k}^2}$
 5. Calculer $\tilde{u}$ avec la FFT inverse : $\tilde{u} = \operatorname{FFTinv}(U)$
-6. Verifier que $r_{\text{im}} = \max_{0 \leq j \leq N-1} \vert{}\operatorname{Im}(\tilde{u}_j)\vert{}$
-est négligeable face à $\Vert{}\tilde{u}\Vert{}_\infty$
-7.  $u_j = \operatorname{Re}(\tilde{u}_j)$ pour $j = 0, \dots, N-1$.
+6. En théorie, $Im(\tilde{u})=0$. Pour vérifier que c'est vrai à une erreur
+d'arrondi près, on calcule :
+    - $r_{\text{im}} = \max_{0 \leq j \leq N-1} \vert{}\operatorname{Im}(\tilde{u}_j)\vert$.
+    - L'échelle de la solution : $\Vert{}\tilde{u}\Vert{}_\infty = \max_{0 \leq j \leq N-1} \vert{}\tilde{u}_j\vert{}$.
+    - Et on teste : $r_{\text{im}} \leq \varepsilon \cdot \Vert{}\tilde{u}\Vert{}_\infty$
+7. Si le point 6 est valider : $u_j = \operatorname{Re}(\tilde{u}_j)$ pour $j = 0, \dots, N-1$.
 
 ## Comparaison avec les différences finies
 
