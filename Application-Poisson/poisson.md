@@ -162,8 +162,6 @@ $\lVert \tilde{u} \rVert_\infty = \max_{j_x, j_y} \lvert \tilde{u}_{j_x, j_y} \r
 puis vérifier $r_{\text{im}} \leq \varepsilon \cdot \lVert \tilde{u} \rVert_\infty$.
 7. Si le point 6 est validé, poser $u_{j_x, j_y} = \operatorname{Re}(\tilde{u}_{j_x, j_y})$ (et ajouter éventuellement une constante $c$ pour choisir la moyenne voulue).
 
-*(Pour valider rapidement ton solveur 2D dès qu'il sera en place, un premier test idéal est $u_{\text{ex}}(x,y) = \sin(2\pi x)\cos(2\pi y)$, qui correspond à $f(x,y) = 8\pi^2 \sin(2\pi x)\cos(2\pi y)$.)*
-
 ### Ce qui change pour $f$ L-périodique
 
 - On échantillonne sur $(j_x L_x / N_x,\, j_y L_y / N_y)$  
