@@ -8,16 +8,19 @@
 
 using std::size_t;
 
-std::vector<double> dim1(Complexe (*f)(double), int N){
+const double PI = 4*std::atan(1);
 
+std::vector<double> dim1(Complexe (*f)(double), int N, double L){
+    // L=periode de la fonction f
     FTVector fj(N);
-
+    double LN=L/N;
     for (size_t j = 0; j < N; j++) {
-        fj[j] = f(j/N);
+        fj[j] = f(j*LN);
     }
 
     { // Test de la condition en k=0 (F_0=0)
-        double S=0.0,A=0.0;
+        double A=0.0;
+        Complexe S;
         for (size_t j = 0; j < N; j++) {
             S += fj[j];
             A += fj[j].norm(); // car fj est reel pur donc norm -> abs
@@ -31,16 +34,16 @@ std::vector<double> dim1(Complexe (*f)(double), int N){
     fj = fj.FFT(); // Calcul de F
 
     // Calcul de U
-    PI2 = PI*PI;
+    double d1 = 4*PI*PI/(L*L);
     fj[0] = Complexe(0.0);
     for (size_t k = 1; k <= (N-1)/2; k++) {
-        Complexe d(4*PI2*k*k);
-        fj[k] = fj[k]/d;
-        fj[N-k] = fj[N-k]/d; // car \tilde{k}=-k en N-k
+        Complexe d2(d1*k*k);
+        fj[k] = fj[k]/d2;
+        fj[N-k] = fj[N-k]/d2; // car \tilde{k}=-k en N-k
     }
 
     if (N%2==0) {
-        fj[N/2] = fj[N/2]/Complexe(PI2*N*N); // car d=4*PI2*(N/2)^2
+        fj[N/2] = fj[N/2]/Complexe(PI*PI*N*N); // car d=4*PI2*(N/2)^2
     }
 
     // Calcul de u_tilde

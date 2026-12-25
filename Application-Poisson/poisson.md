@@ -7,6 +7,8 @@ $$-u''(x) = f(x), \quad x \in [0,1)$$
 avec $f$ 1-périodique (pour l'instant, on verra ce qu'on peut faire quand
 c'est pas le cas).
 
+*Si on veut $f$ L-périodique, on résoud $-u''(x) = f(x)$ sur $[0, L)$.*
+
 ## Méthode
 
 On écrit $u$ et $f$ en séries de Fourier :
@@ -106,6 +108,16 @@ d'arrondi près, on calcule :
     - Et on teste : $r_{\text{im}} \leq \varepsilon \cdot \Vert{}\tilde{u}\Vert{}_\infty$
 7. Si le point 6 est valider : $u_j = \operatorname{Re}(\tilde{u}_j)$ pour $j = 0, \dots, N-1$.
 
+### Ce qui change pour $f$ L-périodique
+
+On résoud $-u''(x) = f(x)$ sur $[0, L)$ avec $L \gt 0$ :
+$$\frac{d^2}{dx^2}\, e^{2i\pi k x / L} = -\frac{4\pi^2 k^2}{L^2}\, e^{2i\pi k x / L}$$
+Ce qui change dans l'algorithme :
+
+- $x_j = j\,\dfrac{L}{N}$ (pas $h = \dfrac{L}{N}$) pour $j = 0, \dots, N-1$.
+- Pour ($k \neq 0$) : le dénominateur devient $\dfrac{4\pi^2 \tilde{k}^2}{L^2}$, soit :
+$$U_k = \frac{L^2\, F_k}{4\pi^2 \tilde{k}^2}$$
+
 ## Gestion du cas 2D
 
 On définie la DFT 2D sur une grille de taille $N_x \times N_y$ par :
@@ -151,6 +163,12 @@ puis vérifier $r_{\text{im}} \leq \varepsilon \cdot \lVert \tilde{u} \rVert_\in
 7. Si le point 6 est validé, poser $u_{j_x, j_y} = \operatorname{Re}(\tilde{u}_{j_x, j_y})$ (et ajouter éventuellement une constante $c$ pour choisir la moyenne voulue).
 
 *(Pour valider rapidement ton solveur 2D dès qu'il sera en place, un premier test idéal est $u_{\text{ex}}(x,y) = \sin(2\pi x)\cos(2\pi y)$, qui correspond à $f(x,y) = 8\pi^2 \sin(2\pi x)\cos(2\pi y)$.)*
+
+### Ce qui change pour $f$ L-périodique
+
+- On échantillonne sur $(j_x L_x / N_x,\, j_y L_y / N_y)$  
+- La division spectrale devient :
+$$U_{k,l} = \frac{F_{k,l}}{4\pi^2 \left(\dfrac{\tilde{k}^2}{L_x^2} + \dfrac{\tilde{l}^2}{L_y^2}\right)}, \qquad (k,l) \neq (0,0)$$
 
 ## (notes de GEMINI à valider et remettre au propre)
 
