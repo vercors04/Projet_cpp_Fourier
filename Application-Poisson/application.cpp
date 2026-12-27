@@ -1,4 +1,5 @@
 #include "fonctions.h"
+#include "spectral.h"
 #include "../complexe.h"
 
 #include <vector>
@@ -11,8 +12,6 @@ using std::vector;
 
 const double PI = 4*std::atan(1);
 
-vector<double> dim1(Complexe (*f)(double), int, double);
-vector<vector<double>> dim2(Complexe (*f)(double,double), int, int, double, double);
 
 int main () {
 

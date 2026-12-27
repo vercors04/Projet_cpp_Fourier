@@ -47,7 +47,7 @@ double f4ex(double x, double y){
 
 // (2pi,pi) periodique
 Complexe f5(double x, double y){
-    return Complexe(cos(x)*2*sin(2*y));
+    return Complexe(5*cos(x)*sin(2*y)/2);
 }
 
 double f5ex(double x, double y){
