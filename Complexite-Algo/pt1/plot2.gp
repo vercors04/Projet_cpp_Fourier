@@ -19,8 +19,8 @@ b = 1e-7
 f(x) = a*x**2
 g(x) = b*x*log(x)/log(2)
 
-plot "time-DFT-QCQ1.dat" using 1:2 with linespoints title "DFT mesuree", \
-     "time-FFT-QCQ1.dat" using 1:2 with linespoints title "FFT mesuree", \
+plot "dat/time-DFT-QCQ1.dat" using 1:2 with linespoints title "DFT mesuree", \
+     "dat/time-FFT-QCQ1.dat" using 1:2 with linespoints title "FFT mesuree", \
      f(x) with lines dashtype 2 title "O(N^2)", \
      g(x) with lines dashtype 2 title "O(N log N)"
 

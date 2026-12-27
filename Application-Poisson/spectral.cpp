@@ -44,7 +44,7 @@ vector<double> dim1(Complexe (*f)(double), int N, double L){
     }
 
     if (N%2==0) {
-        fj[N/2] = fj[N/2]/Complexe(PI*PI*N*N); // car d=4*PI2*(N/2)^2
+        fj[N/2] = fj[N/2]/Complexe(PI*PI*N*N/(L*L)); // car d=4*PI2*(N/2)^2
     }
 
     // Calcul de u_tilde

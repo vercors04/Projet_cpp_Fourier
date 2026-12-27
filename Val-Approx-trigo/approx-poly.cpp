@@ -95,7 +95,7 @@ int main () {
         errorL2_f1.push_back(sqrt(pas1*err_carre_sum));
     }
     // Impression des resultats
-    std::ofstream fichier1("func1.dat");
+    std::ofstream fichier1("dat/func1.dat");
     if (!fichier1) {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;
@@ -122,7 +122,7 @@ int main () {
         errorL2_f2.push_back(sqrt(pas2*err_carre_sum));
     }
     // Impression des resultats
-    std::ofstream fichier2("func2.dat");
+    std::ofstream fichier2("dat/func2.dat");
     if (!fichier2) {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;
@@ -149,7 +149,7 @@ int main () {
         errorL2_f3.push_back(sqrt(pas3*err_carre_sum));
     }
     // Impression des resultats
-    std::ofstream fichier3("func3.dat");
+    std::ofstream fichier3("dat/func3.dat");
     if (!fichier3) {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;

@@ -9,7 +9,7 @@
 int main () {
 
     // Pour n puissance de 2
-    std::ofstream fichier1("time-DFT.dat");
+    std::ofstream fichier1("dat/time-DFT.dat");
     if (!fichier1) {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;
@@ -28,7 +28,7 @@ int main () {
     }
     fichier1.close();
 
-    std::ofstream fichier2("time-FFT.dat");
+    std::ofstream fichier2("dat/time-FFT.dat");
     if (!fichier2) {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;
@@ -47,7 +47,7 @@ int main () {
 
 
     // Pour n pas puissance de 2 (Pire cas pour Bluestein)
-    std::ofstream fichier3("time-DFT-QCQ1.dat");
+    std::ofstream fichier3("dat/time-DFT-QCQ1.dat");
     if (!fichier3) {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;
@@ -66,7 +66,7 @@ int main () {
     }
     fichier3.close();
 
-    std::ofstream fichier4("time-FFT-QCQ1.dat");
+    std::ofstream fichier4("dat/time-FFT-QCQ1.dat");
     if (!fichier4) {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;
@@ -84,7 +84,7 @@ int main () {
     fichier4.close();
 
     // Pour n pas puissance de 2 (Meilleur cas pour Bluestein)
-    std::ofstream fichier5("time-DFT-QCQ2.dat");
+    std::ofstream fichier5("dat/time-DFT-QCQ2.dat");
     if (!fichier5) {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;
@@ -93,7 +93,7 @@ int main () {
     std::cout << "N non puissance de 2, meilleur cas pour Bluestein :\n";
     std::cout << "DFT : Execution en cours ...\n";
 
-    for (int N=2; N<=32768; N=2*N+1){
+    for (int N=3; N<=32768; N=2*N+1){
         FTVector v(N);
         const auto start_DFT = std::chrono::high_resolution_clock::now();
         v.DFT();
@@ -103,7 +103,7 @@ int main () {
     }
     fichier5.close();
 
-    std::ofstream fichier6("time-FFT-QCQ2.dat");
+    std::ofstream fichier6("dat/time-FFT-QCQ2.dat");
     if (!fichier6) {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;

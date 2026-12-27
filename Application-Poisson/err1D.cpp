@@ -13,7 +13,7 @@ int main () {
 
     // Fonction 1
     double L = 2*PI;
-    std::ofstream fichier1("Erreur1.dat");
+    std::ofstream fichier1("dat/Erreur1.dat");
     for (int N = 4; N <= 40; N++) {
         std::vector<double> u = dim1(f1, N, L);
 
@@ -29,7 +29,7 @@ int main () {
 
     // Fonction 2
     L = 2.0;
-    std::ofstream fichier2("Erreur2.dat");
+    std::ofstream fichier2("dat/Erreur2.dat");
     for (int N = 4; N <= 40; N++) {
         std::vector<double> u = dim1(f2, N, L);
 
@@ -45,7 +45,7 @@ int main () {
 
     // Fonction 3, try/catch car pour certains N petits la condition en k=0 n'est pas respectee
     L = 2*PI;
-    std::ofstream fichier3("Erreur3.dat");
+    std::ofstream fichier3("dat/Erreur3.dat");
     for (int N = 4; N <= 40; N++) {
         try {
             std::vector<double> u = dim1(f3, N, L);

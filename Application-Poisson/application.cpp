@@ -30,7 +30,7 @@ int main () {
         std::cerr << "Erreur : " << e.what() << '\n';
     }
 
-    std::ofstream fichier1("Fonction1.dat");
+    std::ofstream fichier1("dat/Fonction1.dat");
     if (!fichier1) {
         throw std::runtime_error("Erreur ouverture fichier");
     }
@@ -55,7 +55,7 @@ int main () {
         std::cerr << "Erreur : " << e.what() << '\n';
     }
 
-    std::ofstream fichier2("Fonction2.dat");
+    std::ofstream fichier2("dat/Fonction2.dat");
     if (!fichier2) {
         throw std::runtime_error("Erreur ouverture fichier");
     }
@@ -80,7 +80,7 @@ int main () {
         std::cerr << "Erreur : " << e.what() << '\n';
     }
     
-    std::ofstream fichier3("Fonction3.dat");
+    std::ofstream fichier3("dat/Fonction3.dat");
     if (!fichier3) {
         throw std::runtime_error("Erreur ouverture fichier");
     }
@@ -111,7 +111,7 @@ int main () {
         std::cerr << "Erreur : " << e.what() << '\n';
     }
 
-    std::ofstream fichier4("Fonction4.dat");
+    std::ofstream fichier4("dat/Fonction4.dat");
     if (!fichier4) {
         throw std::runtime_error("Erreur ouverture fichier");
     }
@@ -147,7 +147,7 @@ int main () {
         std::cerr << "Erreur : " << e.what() << '\n';
     }
 
-    std::ofstream fichier5("Fonction5.dat");
+    std::ofstream fichier5("dat/Fonction5.dat");
     if (!fichier5) {
         throw std::runtime_error("Erreur ouverture fichier");
     }
@@ -183,7 +183,7 @@ int main () {
         std::cerr << "Erreur : " << e.what() << '\n';
     }
 
-    std::ofstream fichier6("Fonction6.dat");
+    std::ofstream fichier6("dat/Fonction6.dat");
     if (!fichier6) {
         throw std::runtime_error("Erreur ouverture fichier");
     }

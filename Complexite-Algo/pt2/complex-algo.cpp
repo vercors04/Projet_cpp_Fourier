@@ -9,7 +9,7 @@
 
 int main () {
     
-    std::ofstream fichier1("time-prodNaif.dat");
+    std::ofstream fichier1("dat/time-prodNaif.dat");
     if (!fichier1) {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;
@@ -28,7 +28,7 @@ int main () {
     }
     fichier1.close();
 
-    std::ofstream fichier2("time-prodFFT.dat");
+    std::ofstream fichier2("dat/time-prodFFT.dat");
     if (!fichier2) {
         std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
         return 1;
