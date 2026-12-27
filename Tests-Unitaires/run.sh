@@ -1,11 +1,13 @@
 #!/bin/bash
 
-set -e  # Arret si test/compilation echoue
-trap 'rm -f /tmp/complexe-test /tmp/ftvector-test /tmp/polynome-test' EXIT # Auppression de l'executable apres le test
+set -e
+trap 'rm -f /tmp/complexe-test /tmp/ftvector-test /tmp/polynome-test' EXIT
 
-# Compilation puis (&&) execution
+# Tests de la classe Complexe
 g++ -std=c++11 -Wall -Wextra -Wpedantic complexe-test.cpp ../complexe.cpp -o /tmp/complexe-test && /tmp/complexe-test
 
+# Tests de la classe FTVector (DFT, FFT et inverses)
 g++ -std=c++11 -Wall -Wextra -Wpedantic ftvector-test.cpp ../complexe.cpp ../FTVector.cpp -o /tmp/ftvector-test && /tmp/ftvector-test
 
+# Tests de la classe Polynome (produit naif et par FFT)
 g++ -std=c++11 -Wall -Wextra -Wpedantic polynome-test.cpp ../complexe.cpp ../FTVector.cpp ../polynome.cpp -o /tmp/polynome-test && /tmp/polynome-test
