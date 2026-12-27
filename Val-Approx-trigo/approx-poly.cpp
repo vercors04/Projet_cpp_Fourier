@@ -62,7 +62,7 @@ Complexe poly_trigo(const FTVector& coef, double p, double x){
     int M = (N-1)/2; 
 
     Complexe P;
-    for (int k = -M; k < M+1; k++) { // TODO : mieux comprendre pouquoi on part de -M
+    for (int k = -M; k < M+1; k++) {
         int j;
         if (k>=0) j = k;
         else j=k+N;

@@ -1,5 +1,7 @@
 #include "../complexe.h"
 
+// Les f sont les seconds membres et les fex les solutions exactes
+
 // Fonctions 1D
 Complexe f1(double);
 
@@ -13,6 +15,7 @@ Complexe f3(double);
 
 double f3ex(double);
 
+// Fonctions 2D
 Complexe f4(double, double);
 
 double f4ex(double, double);

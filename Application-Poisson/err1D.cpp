@@ -1,3 +1,5 @@
+// Calcule les erreurs en fonction de N en dimension 1
+
 #include "fonctions.h"
 #include "spectral.h"
 

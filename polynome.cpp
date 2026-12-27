@@ -2,9 +2,6 @@
 #include "FTVector.h"
 
 
-// TODO : Penser à faire la documentation de toutes les fonctions 
-// (Dans le .cpp ou le .h ?)
-
 Polynome::Polynome(int N):FTVector(N){}
 
 Polynome::Polynome(const FTVector& P):Polynome(P.size()){

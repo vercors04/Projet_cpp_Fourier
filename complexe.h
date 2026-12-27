@@ -1,6 +1,7 @@
 #ifndef COMPLEXE_H
 #define COMPLEXE_H
 
+// Nombre complexe re + i*im
 class Complexe {
   private:
     double re;
@@ -16,15 +17,15 @@ class Complexe {
     double real ()const {return re;}
     double imag ()const {return im;}
 
-    double norm() const;
-    Complexe conjugate() const;
+    double norm() const;          
+    Complexe conjugate() const;   
     void affiche() const;  
 
     // operateurs
     Complexe operator+(const Complexe&) const;
     Complexe operator-(const Complexe&) const;
     Complexe operator*(const Complexe&) const;
-    Complexe operator/(const Complexe&) const;
+    Complexe operator/(const Complexe&) const;  
     Complexe& operator=(const Complexe&);
     Complexe& operator+=(const Complexe&);
     Complexe& operator-=(const Complexe&);

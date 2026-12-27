@@ -1,3 +1,5 @@
+// Compare le produit naif et le produit par FFT en fonction de N
+
 #include "../../FTVector.h"
 #include "../../polynome.h"
 

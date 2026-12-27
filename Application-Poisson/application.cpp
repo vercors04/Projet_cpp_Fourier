@@ -1,3 +1,5 @@
+// Compare les solutions calculees et exacte
+
 #include "fonctions.h"
 #include "spectral.h"
 #include "../complexe.h"
@@ -72,6 +74,10 @@ int main () {
     for (size_t i = 0; i < N; i++) {
         uex3[i] = f3ex(i*L/N);
     }
+
+    double moy3 = 0.0;
+    for (size_t i = 0; i < N; i++) moy3 += uex3[i] / N;
+    for (size_t i = 0; i < N; i++) uex3[i] -= moy3;
     
     try {
         u3 = dim1(f3,N,L);
@@ -175,6 +181,13 @@ int main () {
         }
     }
 
+    double moy6 = 0.0;
+    for (size_t jx = 0; jx < Nx; jx++) {
+        for (size_t jy = 0; jy < Ny; jy++) moy6 += uex6[jx][jy] / (Nx*Ny);
+    }
+    for (size_t jx = 0; jx < Nx; jx++) {
+        for (size_t jy = 0; jy < Ny; jy++) uex6[jx][jy] -= moy6;
+    }
 
     try {
         u6 = dim2(f6,Nx,Ny,Lx,Ly);

@@ -1,3 +1,5 @@
+// Compare la DFT et la FFT en fonction de N
+
 #include "../../FTVector.h"
 
 #include <iostream>

@@ -4,9 +4,6 @@
 using namespace std;
 
 
-// TODO : Penser à faire la documentation de toutes les fonctions 
-// (Dans le .cpp ou le .h ?)
-
 const double FTVector::PI = 4*atan(1);
 
 int FTVector::check_size(int n){
@@ -60,8 +57,6 @@ FTVector FTVector::FFT()const{
     }
 
     if (N & (N-1)) { // Si N n'est pas une puissance de 2
-        // cerr<<"N doit etre une puissance de 2 pour la FFT, ici N = "<<N<<", on applique donc la DFT"<<endl; s'affiche en boucle a voir si on laisse
-        // return DFT();
 
         int m=1;
         while(m<2*N-1){
