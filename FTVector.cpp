@@ -76,16 +76,16 @@ FTVector FTVector::FFT()const{
         for (int j = 1; j < N; j++) {
             a_tilde[j] = (*this)[j]*b_star[j];
             b_tilde[j] = b[j];
-            b_tilde[m-j] = b[j]; // b_tilde = 0 pour b_tilde[N] jusqu'a b_tilde[N-m]
+            b_tilde[m-j] = b[j]; // b_tilde = 0 pour b_tilde[N] jusqu'a b_tilde[m-N]
         }
         a_tilde = a_tilde.FFT();
         b_tilde = b_tilde.FFT();
 
         FTVector U(N);
         for (int j = 0; j < m; j++) {
-            a_tilde[j] = a_tilde[j]*b_tilde[j]; // a_tilde est ecrase et devient y
+            a_tilde[j] = a_tilde[j]*b_tilde[j];
         }
-        a_tilde = a_tilde.FFTinv();
+        a_tilde = a_tilde.FFTinv(); // a_tilde est ecrase et devient y
         for (int k = 0; k < N; k++) {
             U[k] = b_star[k]*a_tilde[k];
         }
